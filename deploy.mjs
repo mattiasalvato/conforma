@@ -7,10 +7,10 @@ async function deploy() {
 
   try {
     await client.access({
-      host: process.env.ftp.conformagroup.it,
-      user: process.env.4062365@aruba.it,
-      password: process.env.Welaten101@@,
-      secure: true, // FTPS esplicito per Aruba
+      host: process.env.FTP_SERVER,
+      user: process.env.FTP_USERNAME,
+      password: process.env.FTP_PASSWORD,
+      secure: true,
       secureOptions: { rejectUnauthorized: false }
     });
 
