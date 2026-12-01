@@ -1,0 +1,165 @@
+---
+import LandingLayout from '../layouts/LandingLayout.astro';
+import LandingTemplate from '../components/LandingTemplate.astro';
+---
+
+<LandingLayout
+  title="Sanatorie Urbanistiche e Regolarizzazioni Edilizie | CONFORMA"
+  description="Regolarizzazione di difformità edilizie, CILA e SCIA in sanatoria, accertamento di conformità e aggiornamento catastale DOCFA a Verona e provincia."
+  headerCtaText="Analizza la pratica"
+>
+  <LandingTemplate
+    sourceTag="Sanatorie Urbanistiche"
+    hero={{
+      area: 'Verona e Provincia',
+      title: 'Regolarizza le difformità edilizie prima di vendere',
+      subtitle: 'Analisi di fattibilità, pratiche edilizie presso il Comune e aggiornamento catastale per rendere l’immobile pienamente commerciabile.',
+      primaryCtaText: 'Richiedi una valutazione gratuita',
+      image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2000&auto=format&fit=crop',
+      imageAlt: 'Rilievo tecnico e progettazione per sanatoria urbanistica',
+      badges: [
+        'Studio preliminare di costi e sanzioni',
+        'Gestione completa SUE e Catasto DOCFA',
+        'Un unico interlocutore tecnico e amministrativo'
+      ]
+    }}
+    risks={{
+      title: 'Cosa comporta rimandare una regolarizzazione edilizia',
+      subtitle: 'Un immobile con opere non dichiarate o difformi dai titoli depositati non può essere trasferito regolarmente né finanziato.',
+      items: [
+        {
+          title: 'Impossibilità di stipulare l’atto notarile',
+          desc: 'In presenza di difformità sostanziali rispetto allo stato legittimo, il notaio non può procedere alla compravendita fino al deposito della pratica in sanatoria.'
+        },
+        {
+          title: 'Bocciatura della perizia per il mutuo',
+          desc: 'Gli istituti di credito sospendono la delibera appena il perito rileva tramezzi spostati, cambi d’uso o ampliamenti non autorizzati.'
+        },
+        {
+          title: 'Sanzioni e ritardi da pratiche errate',
+          desc: 'Scegliere il titolo edilizio sbagliato o sottovalutare i vincoli comunali porta a rigetti istruttori e al raddoppio dei tempi di chiusura.'
+        }
+      ]
+    }}
+    comparison={{
+      title: 'Gestione improvvisata vs Iter tecnico CONFORMA',
+      subtitle: 'Come affrontiamo la regolarizzazione per ridurre al minimo tempi istruttori e rischi amministrativi.',
+      rows: [
+        {
+          aspect: 'Inquadramento normativo',
+          without: 'Deposito affrettato senza verificare la doppia conformità o i vincoli locali.',
+          withConforma: 'Studio preliminare tra Testo Unico Edilizia, Salva Casa e regolamento comunale.'
+        },
+        {
+          aspect: 'Chiarezza sui costi',
+          without: 'Spese impreviste che emergono a pratica già avviata.',
+          withConforma: 'Quadro preventivo di sanzioni amministrative, diritti comunali e onorario.'
+        },
+        {
+          aspect: 'Coordinamento Catasto',
+          without: 'Pratica comunale chiusa senza allineare la planimetria catastale.',
+          withConforma: 'Variazione catastale DOCFA contestuale per consegnare atti coerenti.'
+        },
+        {
+          aspect: 'Scadenze compravendita',
+          without: 'Tempi dilatati senza priorità rispetto alla data del rogito.',
+          withConforma: 'Pianificazione calibrata sulle scadenze di preliminare, perizia e atto.'
+        }
+      ]
+    }}
+    scope={{
+      title: 'Pratiche edilizie e catastali trattate',
+      subtitle: 'Individuiamo il percorso amministrativo corretto in base alla natura e all’epoca delle difformità riscontrate.',
+      items: [
+        {
+          title: 'CILA tardiva / in sanatoria',
+          desc: 'Regolarizzazione di opere interne non strutturali come spostamento di tramezzi, creazione o modifica di bagni e redistribuzione degli spazi.'
+        },
+        {
+          title: 'SCIA in sanatoria e accertamento di conformità',
+          desc: 'Pratiche asseverate per modifiche prospettiche, aperture, interventi su elementi strutturali o parziali difformità.'
+        },
+        {
+          title: 'Applicazione tolleranze costruttive',
+          desc: 'Asseverazione tecnica nei casi in cui gli scostamenti rientrino nei parametri di legge senza necessità di sanatoria onerosa.'
+        },
+        {
+          title: 'Aggiornamento catastale DOCFA',
+          desc: 'Presentazione della nuova planimetria presso l’Agenzia delle Entrate perfettamente allineata al titolo depositato in Comune.'
+        }
+      ]
+    }}
+    process={{
+      title: 'L’iter completo fino all’allineamento catastale',
+      subtitle: 'Seguiamo ogni fase tecnica e amministrativa interfacciandoci direttamente con lo sportello SUE del Comune.',
+      steps: [
+        {
+          num: '01',
+          title: 'Rilievo e confronto atti',
+          desc: 'Misuriamo lo stato reale dei luoghi e lo confrontiamo con i progetti originari depositati.'
+        },
+        {
+          num: '02',
+          title: 'Studio di fattibilità e costi',
+          desc: 'Definiamo la pratica idonea, i tempi e l’importo esatto di sanzioni e diritti comunali.'
+        },
+        {
+          num: '03',
+          title: 'Protocollo in Comune',
+          desc: 'Redigiamo gli elaborati grafici asseverati e presentiamo l’istanza allo sportello SUE.'
+        },
+        {
+          num: '04',
+          title: 'Catasto e fascicolo rogito',
+          desc: 'Aggiorniamo la planimetria DOCFA e consegniamo la documentazione pronta per il notaio.'
+        }
+      ]
+    }}
+    form={{
+      title: 'Richiedi analisi di fattibilità',
+      subtitle: 'Descrivi la difformità riscontrata: ti ricontattiamo per valutare tempi e percorso di sanatoria.',
+      placeholderDesc: 'Es. Modifica tramezzi interni non dichiarata, difformità emersa in perizia...',
+      submitText: 'Richiedi analisi della tua pratica',
+      privacyNote: 'I dati sono trattati esclusivamente da CONFORMA e non vengono ceduti a terzi.'
+    }}
+    proof={{
+      title: 'Casi gestiti nei Comuni di Verona e provincia',
+      subtitle: 'Supportiamo proprietari e agenzie nello sblocco di pratiche edilizie complesse prima dell’atto notarile.',
+      testimonials: [
+        {
+          quote: 'Durante la perizia per il mutuo dell’acquirente è emersa una diversa distribuzione interna mai dichiarata. Hanno impostato la CILA in sanatoria e aggiornato il catasto nei tempi concordati.',
+          author: 'Davide M.',
+          context: 'Regolarizzazione pre-rogito'
+        },
+        {
+          quote: 'Ci hanno spiegato subito quale pratica serviva e l’esatto importo della sanzione comunale, seguendo tutto l’iter con l’ufficio tecnico senza farci perdere tempo.',
+          author: 'Elena G.',
+          context: 'Sanatoria edilizia'
+        }
+      ]
+    }}
+    faqs={[
+      {
+        q: 'Quali difformità si regolarizzano con una CILA in sanatoria?',
+        a: 'Rientrano nella CILA tardiva/in sanatoria gli interventi interni che non toccano parti strutturali, prospetti o volumetria (ad esempio spostamento di tramezzi, apertura di porte interne o realizzazione di un secondo bagno).'
+      },
+      {
+        q: 'Quanto costa una sanatoria urbanistica?',
+        a: 'Il costo comprende la sanzione amministrativa prevista dalla legge (ad esempio 1.000 € per CILA tardiva), i diritti di segreteria comunali e l’onorario tecnico per rilievo, elaborati e aggiornamento catastale DOCFA.'
+      },
+      {
+        q: 'Quanto tempo serve per poter stipulare l’atto?',
+        a: 'Una CILA in sanatoria ha efficacia immediata al protocollo telematico, seguito entro pochi giorni dalla variazione catastale. Una SCIA o un permesso in sanatoria richiedono invece i tempi istruttori del Comune (in genere 30-60 giorni).'
+      },
+      {
+        q: 'Il Decreto Salva Casa semplifica la regolarizzazione?',
+        a: 'Ha ampliato le tolleranze costruttive per gli immobili realizzati entro il 24 maggio 2024 e introdotto semplificazioni per alcune parziali difformità, ma richiede sempre una verifica tecnica puntuale sui parametri comunali.'
+      }
+    ]}
+    finalCta={{
+      title: 'Devi regolarizzare una difformità prima di vendere?',
+      subtitle: 'Inviaci i riferimenti dell’immobile per una valutazione tecnica preliminare.',
+      buttonText: 'Richiedi analisi di fattibilità'
+    }}
+  />
+</LandingLayout>

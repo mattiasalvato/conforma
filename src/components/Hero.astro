@@ -4,114 +4,280 @@ import { ArrowUpRight, ShieldCheck, Clock, FileCheck } from 'lucide-astro';
 const pillars = [
   {
     icon: Clock,
-    title: "Sopralluogo in 24h",
-    desc: "Uscita tecnica fissata entro 24 ore dalla presa in carico ed iter avviato nelle successive 48 ore."
+    title: 'Sopralluogo in 24h',
+    desc: 'Uscita tecnica fissata entro 24 ore dalla presa in carico ed iter avviato nelle successive 48 ore.'
   },
   {
     icon: FileCheck,
-    title: "Verifica Documentale",
-    desc: "Verifica di tutta la documentazione con tempi certi con monitoraggio costante di tutto l'iter per la tua compravendita in sicurezza"
+    title: 'Verifica Documentale',
+    desc: 'Controllo completo con tempi certi e monitoraggio costante per la tua compravendita in sicurezza.'
   },
   {
     icon: ShieldCheck,
-    title: "Partner per Agenzie",
-    desc: "Convenzioni operative dedicate alle reti immobiliari per gestire l'intero portfoglio senza intoppi."
+    title: 'Partner per Agenzie',
+    desc: 'Convenzioni operative dedicate alle reti immobiliari per gestire l’intero portafoglio senza intoppi.'
   }
 ];
 ---
 
-<section class="bg-brand-dark text-white border-b border-white/10">
-  
-  <!-- Parte Superiore: Navy Profondo con Headline, Agenzie e Certificato RRE -->
-  <div class="pt-12 sm:pt-16 pb-14 sm:pb-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        
-        <!-- Colonna Sinistra -->
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-6">
-            <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
-            <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.2em] text-slate-300 uppercase">
-              Compliance Immobiliare
-            </span>
-          </div>
+<section class="hp-hero">
+  <!-- Immagine di sfondo a destra -->
+  <img
+    src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop"
+    alt="Architettura residenziale contemporanea - CONFORMA"
+    class="hp-hero-bg"
+    loading="eager"
+  />
 
-          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-white leading-[1.08] mb-6">
-            La conformità <br class="hidden sm:inline" />
-            che valorizza <br class="hidden sm:inline" />
-            il tuo immobile<span class="text-brand-gold font-sans font-bold -ml-1">.</span>
-          </h1>
+  <!-- Sfumatura laterale dal navy #0a1420 a sinistra verso la foto a destra -->
+  <div class="hp-hero-gradient"></div>
 
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a
-              href="#contatti"
-              class="inline-flex items-center gap-2.5 bg-brand-gold hover:bg-brand-gold-hover text-brand-dark text-xs font-bold uppercase tracking-wider py-4 px-7 rounded-xl transition-all shadow-md group"
-            >
-              <span>Richiedi una consulenza</span>
-              <ArrowUpRight class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
+  <div class="hp-hero-wrap">
+    <!-- Blocco Testo + CTA -->
+    <div class="hp-hero-content">
+      <p class="hp-hero-eyebrow">Compliance Immobiliare</p>
 
-            <a
-              href="#practice-tracker"
-              class="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-slate-300 hover:text-white py-3 px-5 transition-colors"
-            >
-              Practice Tracker &rarr;
-            </a>
-          </div>
-        </div>
+      <h1 class="hp-hero-title">
+        La conformità che valorizza il tuo immobile<span class="hp-hero-dot">.</span>
+      </h1>
 
-        <!-- Colonna Destra -->
-        <div class="lg:col-span-5 flex flex-col justify-between h-full pt-2 lg:pl-6">
-          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold mb-6 lg:mb-14 lg:text-right">
-           
-          </p>
+      <p class="hp-hero-lead">
+        Un unico processo per verificare, regolarizzare e monitorare unità e patrimoni. Supportiamo agenzie immobiliari e proprietà private: azzeriamo i tempi morti e garantiamo la conformità urbanistica e catastale prima del rogito.
+      </p>
 
-          <p class="text-base sm:text-lg text-slate-300 font-normal leading-relaxed">
-            Un unico processo per verificare, regolarizzare e monitorare unità e patrimoni. Supportiamo le agenzie immobiliari nella gestione tecnica dei portafogli e delle proprietà private: azzeriamo i tempi morti e garantiamo la conformità urbanistica e catastale prima del rogito.
-          </p>
-        </div>
+      <div class="hp-hero-actions">
+        <a href="#contatti" class="hp-hero-btn-primary">
+          <span>Richiedi una consulenza</span>
+          <ArrowUpRight class="w-4 h-4" />
+        </a>
 
+        <a href="#practice-tracker" class="hp-hero-btn-secondary">
+          <span>Practice Tracker</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
       </div>
-
     </div>
-  </div>
 
-  <!-- Foto Panoramica -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mb-12 relative z-10">
-    <div class="relative w-full aspect-[16/8] sm:aspect-[21/9] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 shadow-2xl border border-white/10">
-      <img
-        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop"
-        alt="Interior Architecture"
-        class="w-full h-full object-cover object-center"
-      />
-    </div>
-  </div>
-
-  <!-- Blocco Inferiore Bianco con 3 Features e Tempistiche 24h/48h -->
-  <div class="bg-white text-slate-900 pt-24 pb-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-        {pillars.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div class="flex flex-col justify-between group">
-              <div>
-                <div class="w-10 h-10 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-800 mb-5 group-hover:border-brand-dark transition-colors">
-                  <Icon class="w-5 h-5 text-brand-gold" />
-                </div>
-                <h3 class="font-serif text-xl font-medium text-slate-950 mb-2">
-                  {item.title}
-                </h3>
-                <p class="text-sm text-slate-600 leading-relaxed font-sans">
-                  {item.desc}
-                </p>
-              </div>
+    <!-- Fascia inferiore con i 3 pilastri cerchiati in oro -->
+    <div class="hp-hero-pillars">
+      {pillars.map((item) => {
+        const Icon = item.icon;
+        return (
+          <div class="hp-hero-pillar">
+            <div class="hp-hero-circle">
+              <Icon class="w-5 h-5" />
             </div>
-          );
-        })}
-      </div>
+            <div class="hp-hero-pillar-text">
+              <strong>{item.title}</strong>
+              <span>{item.desc}</span>
+            </div>
+          </div>
+        );
+      })}
     </div>
   </div>
-
 </section>
+
+<style>
+  .hp-hero {
+    position: relative;
+    background-color: #0a1420;
+    color: #ffffff;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .hp-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    opacity: 0.9;
+  }
+
+  .hp-hero-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      #0a1420 0%,
+      #0a1420 38%,
+      rgba(10, 20, 32, 0.88) 55%,
+      rgba(10, 20, 32, 0.28) 78%,
+      rgba(10, 20, 32, 0.12) 100%
+    );
+  }
+
+  @media (max-width: 900px) {
+    .hp-hero-gradient {
+      background: linear-gradient(
+        180deg,
+        rgba(10, 20, 32, 0.93) 0%,
+        rgba(10, 20, 32, 0.86) 62%,
+        rgba(10, 20, 32, 0.96) 100%
+      );
+    }
+  }
+
+  .hp-hero-wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 4.5rem 1.5rem 3.5rem 1.5rem;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 1024px) {
+    .hp-hero-wrap {
+      padding: 5.75rem 2rem 4.25rem 2rem;
+    }
+  }
+
+  .hp-hero-content {
+    max-width: 39rem;
+    margin-bottom: 4.25rem;
+  }
+
+  .hp-hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: #e5a93c;
+    margin: 0 0 1.1rem 0;
+  }
+
+  .hp-hero-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin: 0 0 1.4rem 0;
+  }
+
+  .hp-hero-dot {
+    color: #e5a93c;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+  }
+
+  .hp-hero-lead {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #e2e8f0;
+    margin: 0 0 2.15rem 0;
+    max-width: 48ch;
+  }
+
+  .hp-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+  }
+
+  .hp-hero-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background-color: #e5a93c;
+    color: #0a1420;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 1rem 1.75rem;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.45);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .hp-hero-btn-primary:hover {
+    background-color: #cf942b;
+    transform: translateY(-1px);
+  }
+
+  .hp-hero-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #e2e8f0;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.75rem 0.25rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .hp-hero-btn-secondary:hover {
+    color: #e5a93c;
+  }
+
+  /* 3 Pilastri Inferiori */
+  .hp-hero-pillars {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  @media (min-width: 768px) {
+    .hp-hero-pillars {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.25rem;
+    }
+  }
+
+  .hp-hero-pillar {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .hp-hero-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(229, 169, 60, 0.7);
+    background-color: rgba(10, 20, 32, 0.72);
+    backdrop-filter: blur(6px);
+    color: #e5a93c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .hp-hero-pillar-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .hp-hero-pillar-text strong {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  }
+
+  .hp-hero-pillar-text span {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  }
+</style>

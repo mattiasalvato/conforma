@@ -1,0 +1,1265 @@
+---
+import { ArrowRight, ArrowUpRight, ShieldCheck, Clock, Users, Check, X, ChevronDown, Lock, CheckCircle2, Star } from 'lucide-astro';
+
+export interface RiskItem {
+  title: string;
+  desc: string;
+}
+
+export interface ComparisonRow {
+  aspect: string;
+  without: string;
+  withConforma: string;
+}
+
+export interface ScopeItem {
+  title: string;
+  desc: string;
+}
+
+export interface StepItem {
+  num: string;
+  title: string;
+  desc: string;
+}
+
+export interface TestimonialItem {
+  quote: string;
+  author: string;
+  context: string;
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface Props {
+  sourceTag: string;
+  hero: {
+    area: string;
+    title: string;
+    subtitle: string;
+    primaryCtaText: string;
+    image: string;
+    imageAlt: string;
+    badges: [string, string, string];
+  };
+  risks: {
+    title: string;
+    subtitle: string;
+    items: [RiskItem, RiskItem, RiskItem];
+  };
+  comparison: {
+    title: string;
+    subtitle: string;
+    rows: ComparisonRow[];
+  };
+  scope: {
+    title: string;
+    subtitle: string;
+    items: ScopeItem[];
+  };
+  process: {
+    title: string;
+    subtitle: string;
+    steps: StepItem[];
+  };
+  form: {
+    title: string;
+    subtitle: string;
+    placeholderDesc: string;
+    submitText: string;
+    privacyNote: string;
+  };
+  proof: {
+    title: string;
+    subtitle: string;
+    testimonials: TestimonialItem[];
+  };
+  faqs: FaqItem[];
+  finalCta: {
+    title: string;
+    subtitle: string;
+    buttonText: string;
+  };
+}
+
+const { sourceTag, hero, risks, comparison, scope, process, form, proof, faqs, finalCta } = Astro.props;
+---
+
+<!-- 1. HERO SECTION FULL-BLEED CON SFUMATURA LATERALE COME DA RIFERIMENTO -->
+<section class="lp-hero-visual">
+  <!-- Immagine di sfondo posizionata a destra -->
+  <img src={hero.image} alt={hero.imageAlt} class="lp-hero-bg" />
+
+  <!-- Gradiente laterale: blu scuro pieno a sinistra che sfuma sulla foto a destra -->
+  <div class="lp-hero-gradient"></div>
+
+  <div class="lp-wrap lp-hero-inner">
+    <div class="lp-hero-content">
+      <p class="lp-eyebrow">{hero.area}</p>
+      <h1 class="lp-h1">
+        {hero.title}<span class="lp-dot">.</span>
+      </h1>
+      <p class="lp-lead">{hero.subtitle}</p>
+
+      <a href="#modulo-contatto" class="lp-btn-gold">
+        <span>{hero.primaryCtaText}</span>
+        <ArrowRight class="w-4 h-4" />
+      </a>
+    </div>
+
+    <!-- Barra inferiore con i 3 vantaggi e icone cerchiate in oro -->
+    <div class="lp-hero-pillars">
+      <div class="lp-pillar">
+        <div class="lp-pillar-circle">
+          <ShieldCheck class="w-5 h-5" />
+        </div>
+        <span>{hero.badges[0]}</span>
+      </div>
+
+      <div class="lp-pillar">
+        <div class="lp-pillar-circle">
+          <Clock class="w-5 h-5" />
+        </div>
+        <span>{hero.badges[1]}</span>
+      </div>
+
+      <div class="lp-pillar">
+        <div class="lp-pillar-circle">
+          <Users class="w-5 h-5" />
+        </div>
+        <span>{hero.badges[2]}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. IL RISCHIO REALE (PROBLEMA -> URGENZA) -->
+<section class="lp-sec lp-bg-white">
+  <div class="lp-wrap">
+    <div class="lp-sec-head">
+      <h2 class="lp-h2">{risks.title}<span class="lp-dot">.</span></h2>
+      <p class="lp-sec-sub">{risks.subtitle}</p>
+    </div>
+
+    <div class="lp-risks-grid">
+      {risks.items.map((item, idx) => (
+        <article class="lp-risk-card">
+          <span class="lp-risk-index">0{idx + 1}</span>
+          <h3 class="lp-h3">{item.title}</h3>
+          <p class="lp-p">{item.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 3. CONFRONTO DIRETTO (SENZA VS CON CONFORMA) -->
+<section class="lp-sec lp-bg-muted">
+  <div class="lp-wrap">
+    <div class="lp-sec-head">
+      <h2 class="lp-h2">{comparison.title}<span class="lp-dot">.</span></h2>
+      <p class="lp-sec-sub">{comparison.subtitle}</p>
+    </div>
+
+    <div class="lp-table-wrap">
+      <table class="lp-table">
+        <thead>
+          <tr>
+            <th>Aspetto della compravendita</th>
+            <th class="lp-th-bad">Senza verifica preventiva</th>
+            <th class="lp-th-good">Con assistenza CONFORMA</th>
+          </tr>
+        </thead>
+        <tbody>
+          {comparison.rows.map((row) => (
+            <tr>
+              <td class="lp-td-aspect">{row.aspect}</td>
+              <td class="lp-td-bad">
+                <span class="lp-cell-flex">
+                  <X class="w-4 h-4 lp-ico-bad" />
+                  <span>{row.without}</span>
+                </span>
+              </td>
+              <td class="lp-td-good">
+                <span class="lp-cell-flex">
+                  <Check class="w-4 h-4 lp-ico-good" />
+                  <span>{row.withConforma}</span>
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 4. AMBITO TECNICO -->
+<section class="lp-sec lp-bg-white">
+  <div class="lp-wrap">
+    <div class="lp-sec-head">
+      <h2 class="lp-h2">{scope.title}<span class="lp-dot">.</span></h2>
+      <p class="lp-sec-sub">{scope.subtitle}</p>
+    </div>
+
+    <div class="lp-scope-grid">
+      {scope.items.map((item) => (
+        <div class="lp-scope-card">
+          <h3 class="lp-h3">{item.title}</h3>
+          <p class="lp-p">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 5. METODO IN 4 FASI + MODULO DI CONVERSIONE -->
+<section class="lp-sec lp-bg-dark">
+  <div class="lp-wrap lp-conversion-grid">
+    
+    <!-- Colonna Sinistra: Come lavoriamo -->
+    <div class="lp-process-col">
+      <h2 class="lp-h2 lp-white">
+        {process.title}<span class="lp-dot">.</span>
+      </h2>
+      <p class="lp-slate lp-process-intro">{process.subtitle}</p>
+
+      <div class="lp-timeline">
+        {process.steps.map((step) => (
+          <div class="lp-timeline-item">
+            <span class="lp-timeline-num">{step.num}</span>
+            <div>
+              <h3 class="lp-h3 lp-white">{step.title}</h3>
+              <p class="lp-slate-sm">{step.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Colonna Destra: Form con Profilazione -->
+    <div id="modulo-contatto" class="lp-form-col">
+      <div class="lp-form-card">
+        <h3 class="lp-form-title">
+          {form.title}<span class="lp-dot">.</span>
+        </h3>
+        <p class="lp-form-sub">{form.subtitle}</p>
+
+        <form id="landing-lead-form" data-source={sourceTag} class="lp-form">
+          
+          <div class="lp-field">
+            <label>Chi richiede la valutazione *</label>
+            <div class="lp-role-group" role="radiogroup" aria-label="Profilo richiedente">
+              <label class="lp-role-option">
+                <input type="radio" name="profilo" value="Proprietario" checked />
+                <span>Proprietario</span>
+              </label>
+              <label class="lp-role-option">
+                <input type="radio" name="profilo" value="Agenzia Immobiliare" />
+                <span>Agenzia</span>
+              </label>
+              <label class="lp-role-option">
+                <input type="radio" name="profilo" value="Acquirente" />
+                <span>Acquirente</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="lp-field-row">
+            <div class="lp-field">
+              <label for="lp-nome">Nome e Cognome *</label>
+              <input id="lp-nome" type="text" name="nome_completo" required placeholder="Mario Rossi" />
+            </div>
+            <div class="lp-field">
+              <label for="lp-tel">Telefono *</label>
+              <input id="lp-tel" type="tel" name="telefono" required placeholder="+39 340 000 0000" />
+            </div>
+          </div>
+
+          <div class="lp-field-row">
+            <div class="lp-field">
+              <label for="lp-email">Email *</label>
+              <input id="lp-email" type="email" name="email" required placeholder="nome@email.it" />
+            </div>
+            <div class="lp-field">
+              <label for="lp-comune">Comune immobile *</label>
+              <input id="lp-comune" type="text" name="comune" required placeholder="Es. Verona, Villafranca..." />
+            </div>
+          </div>
+
+          <div class="lp-field">
+            <label for="lp-desc">Dettagli utili (opzionale)</label>
+            <textarea id="lp-desc" name="descrizione" rows="3" placeholder={form.placeholderDesc}></textarea>
+          </div>
+
+          <label class="lp-consent" for="lp-privacy">
+            <input id="lp-privacy" type="checkbox" required />
+            <span>
+              Acconsento al trattamento dei dati secondo la <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> (consenso revocabile in qualsiasi momento) *
+            </span>
+          </label>
+
+          <button id="landing-submit-btn" type="submit" class="lp-submit">
+            <span id="landing-btn-text">{form.submitText}</span>
+            <ArrowUpRight id="landing-btn-icon" class="w-4 h-4" />
+          </button>
+
+          <p class="lp-privacy-note">
+            <Lock class="w-3.5 h-3.5" style="color: #e5a93c; flex-shrink: 0;" />
+            <span>{form.privacyNote}</span>
+          </p>
+        </form>
+
+        <div id="landing-form-success" class="lp-feedback lp-hidden">
+          <CheckCircle2 class="w-9 h-9" style="color: #34d399;" />
+          <strong>Richiesta presa in carico</strong>
+          <p>Un tecnico CONFORMA ti ricontatterà entro 24 ore lavorative per definire i prossimi passi.</p>
+        </div>
+
+        <p id="landing-form-error" class="lp-error lp-hidden">
+          Errore durante l'invio. Puoi contattarci direttamente a info@conformagroup.it.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 6. RIPROVA SOCIALE -->
+<section class="lp-sec lp-bg-white">
+  <div class="lp-wrap">
+    <div class="lp-sec-head">
+      <h2 class="lp-h2">{proof.title}<span class="lp-dot">.</span></h2>
+      <p class="lp-sec-sub">{proof.subtitle}</p>
+    </div>
+
+    <div class="lp-reviews-grid">
+      {proof.testimonials.map((t) => (
+        <blockquote class="lp-review">
+          <div class="lp-stars" aria-label="Valutazione 5 su 5">
+            <Star class="w-4 h-4 fill-current" />
+            <Star class="w-4 h-4 fill-current" />
+            <Star class="w-4 h-4 fill-current" />
+            <Star class="w-4 h-4 fill-current" />
+            <Star class="w-4 h-4 fill-current" />
+          </div>
+          <p class="lp-quote">"{t.quote}"</p>
+          <footer class="lp-author">
+            <strong>{t.author}</strong>
+            <span>{t.context}</span>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ + CHIUSURA FINALE -->
+<section class="lp-sec lp-bg-muted">
+  <div class="lp-wrap lp-faq-layout">
+    <div>
+      <h2 class="lp-h2">Domande frequenti<span class="lp-dot">.</span></h2>
+      <p class="lp-p">
+        Risposte sintetiche su tempi istruttori, documenti necessari e gestione delle difformità.
+      </p>
+    </div>
+
+    <div class="lp-faq-list">
+      {faqs.map((faq) => (
+        <details class="lp-faq-item">
+          <summary>
+            <span>{faq.q}</span>
+            <ChevronDown class="w-4 h-4 lp-chevron" />
+          </summary>
+          <p>{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="lp-final-wrap">
+  <div class="lp-wrap">
+    <div class="lp-final-box">
+      <div>
+        <h2 class="lp-h2 lp-white">{finalCta.title}</h2>
+        <p class="lp-slate">{finalCta.subtitle}</p>
+      </div>
+
+      <a href="#modulo-contatto" class="lp-btn-gold">
+        <span>{finalCta.buttonText}</span>
+        <ArrowUpRight class="w-4 h-4" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initLandingForm() {
+    const form = document.getElementById('landing-lead-form') as HTMLFormElement | null;
+    const submitBtn = document.getElementById('landing-submit-btn') as HTMLButtonElement | null;
+    const btnText = document.getElementById('landing-btn-text');
+    const btnIcon = document.getElementById('landing-btn-icon');
+    const successMsg = document.getElementById('landing-form-success');
+    const errorMsg = document.getElementById('landing-form-error');
+
+    if (!form || !submitBtn) return;
+
+    const originalText = btnText?.textContent || 'Richiedi valutazione';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const nomeCompleto = (formData.get('nome_completo') as string || '').trim();
+      const partiNome = nomeCompleto.split(' ');
+      const nome = partiNome[0] || nomeCompleto;
+      const cognome = partiNome.slice(1).join(' ') || '-';
+
+      const profilo = (formData.get('profilo') as string || 'Non specificato').trim();
+      const comune = (formData.get('comune') as string || '').trim();
+      const dettagli = (formData.get('descrizione') as string || '').trim() || 'Nessuna nota aggiuntiva inserita.';
+      const source = form.dataset.source || 'landing';
+
+      const payload = {
+        nome,
+        cognome,
+        email: (formData.get('email') as string || '').trim(),
+        telefono: (formData.get('telefono') as string || '').trim(),
+        descrizione: `[Campagna: ${source}]\nProfilo: ${profilo}\nComune immobile: ${comune}\n\nNote:\n${dettagli}`
+      };
+
+      submitBtn.disabled = true;
+      if (btnText) btnText.textContent = 'Invio in corso...';
+      btnIcon?.classList.add('lp-hidden');
+      errorMsg?.classList.add('lp-hidden');
+
+      try {
+        const response = await fetch('/send-mail.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          form.classList.add('lp-hidden');
+          successMsg?.classList.remove('lp-hidden');
+        } else {
+          throw new Error(result.error || 'Errore invio');
+        }
+      } catch (err) {
+        console.error('Errore invio landing:', err);
+        submitBtn.disabled = false;
+        if (btnText) btnText.textContent = originalText;
+        btnIcon?.classList.remove('lp-hidden');
+        errorMsg?.classList.remove('lp-hidden');
+      }
+    });
+  }
+
+  initLandingForm();
+  document.addEventListener('astro:after-swap', initLandingForm);
+</script>
+
+<style>
+  .lp-wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 1024px) {
+    .lp-wrap {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+
+  .lp-hidden {
+    display: none !important;
+  }
+
+  /* Tipografia */
+  .lp-eyebrow {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #e5a93c;
+    margin: 0 0 1.1rem 0;
+  }
+
+  .lp-h1 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: clamp(2.5rem, 4.8vw, 4.25rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin: 0 0 1.35rem 0;
+  }
+
+  .lp-h2 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: clamp(1.9rem, 3.3vw, 2.85rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: #0a1420;
+    margin: 0 0 0.9rem 0;
+  }
+
+  .lp-h3 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #0a1420;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .lp-dot {
+    color: #e5a93c;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+  }
+
+  .lp-white {
+    color: #ffffff;
+  }
+
+  .lp-lead {
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    margin: 0 0 2rem 0;
+    max-width: 44ch;
+  }
+
+  .lp-p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #475569;
+    margin: 0;
+  }
+
+  .lp-slate {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .lp-slate-sm {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  /* 1. HERO FULL-BLEED COME DA SCREENSHOT */
+  .lp-hero-visual {
+    position: relative;
+    background-color: #0a1420;
+    color: #ffffff;
+    overflow: hidden;
+  }
+
+  .lp-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    opacity: 0.9;
+  }
+
+  .lp-hero-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      #0a1420 0%,
+      #0a1420 38%,
+      rgba(10, 20, 32, 0.88) 54%,
+      rgba(10, 20, 32, 0.25) 78%,
+      rgba(10, 20, 32, 0.1) 100%
+    );
+  }
+
+  @media (max-width: 900px) {
+    .lp-hero-gradient {
+      background: linear-gradient(
+        180deg,
+        rgba(10, 20, 32, 0.92) 0%,
+        rgba(10, 20, 32, 0.85) 65%,
+        rgba(10, 20, 32, 0.95) 100%
+      );
+    }
+  }
+
+  .lp-hero-inner {
+    position: relative;
+    z-index: 2;
+    padding-top: 4.5rem;
+    padding-bottom: 3.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .lp-hero-inner {
+      padding-top: 5.5rem;
+      padding-bottom: 3.75rem;
+    }
+  }
+
+  .lp-hero-content {
+    max-width: 36rem;
+    margin-bottom: 4rem;
+  }
+
+  .lp-btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    background-color: #e5a93c;
+    color: #0a1420;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 1rem 1.75rem;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.45);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .lp-btn-gold:hover {
+    background-color: #cf942b;
+    transform: translateY(-1px);
+  }
+
+  .lp-hero-pillars {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 56rem;
+  }
+
+  @media (min-width: 768px) {
+    .lp-hero-pillars {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  .lp-pillar {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .lp-pillar-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(229, 169, 60, 0.7);
+    background-color: rgba(10, 20, 32, 0.65);
+    backdrop-filter: blur(4px);
+    color: #e5a93c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .lp-pillar span {
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #f8fafc;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  }
+
+  /* SEZIONI */
+  .lp-sec {
+    padding: 5rem 0;
+  }
+
+  @media (min-width: 1024px) {
+    .lp-sec {
+      padding: 6.5rem 0;
+    }
+  }
+
+  .lp-bg-white {
+    background-color: #ffffff;
+  }
+
+  .lp-bg-muted {
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .lp-bg-dark {
+    background-color: #0a1420;
+    color: #ffffff;
+  }
+
+  .lp-sec-head {
+    max-width: 44rem;
+    margin-bottom: 3.25rem;
+  }
+
+  .lp-sec-sub {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #475569;
+    margin: 0;
+  }
+
+  /* 2. RISKS */
+  .lp-risks-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .lp-risks-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  .lp-risk-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 2rem;
+    background-color: #ffffff;
+  }
+
+  .lp-risk-index {
+    display: block;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.5rem;
+    color: #e5a93c;
+    margin-bottom: 1rem;
+  }
+
+  /* 3. COMPARISON TABLE */
+  .lp-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+  }
+
+  .lp-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 680px;
+  }
+
+  .lp-table th,
+  .lp-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .lp-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .lp-table th {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    background-color: #f8fafc;
+  }
+
+  .lp-th-good {
+    background-color: #0a1420 !important;
+    color: #e5a93c !important;
+  }
+
+  .lp-td-aspect {
+    font-weight: 600;
+    color: #0a1420;
+    width: 26%;
+  }
+
+  .lp-td-bad {
+    color: #64748b;
+    width: 37%;
+  }
+
+  .lp-td-good {
+    background-color: rgba(229, 169, 60, 0.05);
+    color: #0f172a;
+    font-weight: 500;
+    width: 37%;
+  }
+
+  .lp-cell-flex {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .lp-ico-bad {
+    color: #94a3b8;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .lp-ico-good {
+    color: #e5a93c;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  /* 4. SCOPE */
+  .lp-scope-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .lp-scope-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  .lp-scope-card {
+    border-top: 2px solid #0a1420;
+    padding-top: 1.5rem;
+  }
+
+  /* 5. CONVERSION SECTION (PROCESS + FORM) */
+  .lp-conversion-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .lp-conversion-grid {
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 4.5rem;
+    }
+  }
+
+  .lp-process-intro {
+    margin-bottom: 2.5rem;
+  }
+
+  .lp-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .lp-timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .lp-timeline-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .lp-timeline-num {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.65rem;
+    color: #e5a93c;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 2.2rem;
+  }
+
+  /* Form Card */
+  .lp-form-col {
+    scroll-margin-top: 96px;
+  }
+
+  .lp-form-card {
+    background-color: #101d2d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    padding: 1.75rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 640px) {
+    .lp-form-card {
+      padding: 2.5rem;
+    }
+  }
+
+  .lp-form-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.85rem;
+    font-weight: 400;
+    color: #ffffff;
+    margin: 0 0 0.4rem 0;
+  }
+
+  .lp-form-sub {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #94a3b8;
+    margin: 0 0 1.75rem 0;
+  }
+
+  .lp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .lp-role-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+  }
+
+  .lp-role-option {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .lp-role-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .lp-role-option span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0.65rem 0.5rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .lp-role-option input:checked + span {
+    background-color: rgba(229, 169, 60, 0.16);
+    border-color: #e5a93c;
+    color: #ffffff;
+  }
+
+  .lp-field-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 540px) {
+    .lp-field-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .lp-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .lp-field > label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #cbd5e1;
+  }
+
+  .lp-field input,
+  .lp-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .lp-field input::placeholder,
+  .lp-field textarea::placeholder {
+    color: #64748b;
+  }
+
+  .lp-field input:focus,
+  .lp-field textarea:focus {
+    border-color: #e5a93c;
+  }
+
+  .lp-field textarea {
+    resize: vertical;
+  }
+
+  .lp-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.74rem;
+    line-height: 1.5;
+    color: #94a3b8;
+    cursor: pointer;
+    margin-top: 0.2rem;
+  }
+
+  .lp-consent input {
+    margin-top: 0.2rem;
+    accent-color: #e5a93c;
+  }
+
+  .lp-consent a {
+    color: #e5a93c;
+    text-decoration: underline;
+  }
+
+  .lp-submit {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #e5a93c;
+    color: #0a1420;
+    border: none;
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 0.25rem;
+  }
+
+  .lp-submit:hover {
+    background-color: #cf942b;
+  }
+
+  .lp-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .lp-privacy-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: #94a3b8;
+    margin: 0.25rem 0 0 0;
+  }
+
+  .lp-feedback {
+    padding: 2.5rem 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .lp-feedback strong {
+    font-size: 1.1rem;
+    color: #ffffff;
+  }
+
+  .lp-feedback p {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .lp-error {
+    color: #fda4af;
+    font-size: 0.8rem;
+    text-align: center;
+    margin: 0.75rem 0 0 0;
+  }
+
+  /* 6. REVIEWS */
+  .lp-reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .lp-reviews-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+
+  .lp-review {
+    margin: 0;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .lp-stars {
+    display: flex;
+    gap: 0.2rem;
+    color: #e5a93c;
+    margin-bottom: 1rem;
+  }
+
+  .lp-quote {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: #0f172a;
+    margin: 0 0 1.5rem 0;
+  }
+
+  .lp-author {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .lp-author strong {
+    font-size: 0.88rem;
+    color: #0a1420;
+  }
+
+  .lp-author span {
+    font-size: 0.78rem;
+    color: #64748b;
+  }
+
+  /* 7. FAQ & CLOSING */
+  .lp-faq-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .lp-faq-layout {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 4rem;
+    }
+  }
+
+  .lp-faq-list {
+    border-top: 1px solid #cbd5e1;
+  }
+
+  .lp-faq-item {
+    border-bottom: 1px solid #cbd5e1;
+  }
+
+  .lp-faq-item summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: #0a1420;
+    cursor: pointer;
+  }
+
+  .lp-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lp-chevron {
+    color: #64748b;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  .lp-faq-item[open] .lp-chevron {
+    transform: rotate(180deg);
+    color: #e5a93c;
+  }
+
+  .lp-faq-item p {
+    margin: 0 0 1.25rem 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #475569;
+    padding-right: 1.5rem;
+  }
+
+  .lp-final-wrap {
+    background-color: #ffffff;
+    padding: 4.5rem 0;
+  }
+
+  .lp-final-box {
+    background-color: #0a1420;
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    align-items: flex-start;
+  }
+
+  @media (min-width: 1024px) {
+    .lp-final-box {
+      padding: 3.5rem 4rem;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>

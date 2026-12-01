@@ -1,0 +1,165 @@
+---
+import LandingLayout from '../layouts/LandingLayout.astro';
+import LandingTemplate from '../components/LandingTemplate.astro';
+---
+
+<LandingLayout
+  title="Verifica Conformità Urbanistica e Catastale a Verona | CONFORMA"
+  description="Controlli comunali, rilievo dello stato di fatto e relazione tecnica per vendere o acquistare immobile senza rischi al rogito a Verona e provincia."
+  headerCtaText="Richiedi una valutazione"
+>
+  <LandingTemplate
+    sourceTag="Conformità Immobiliare"
+    hero={{
+      area: 'Verona e Provincia',
+      title: 'Verifica la conformità del tuo immobile prima di vendere',
+      subtitle: 'Controlli urbanistici e catastali, sopralluoghi e assistenza tecnica per compravendite immobiliari.',
+      primaryCtaText: 'Richiedi una valutazione gratuita',
+      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop',
+      imageAlt: 'Immobile residenziale sottoposto a verifica di conformità',
+      badges: [
+        'Maggiore sicurezza nella compravendita',
+        'Gestione rapida e senza complicazioni',
+        'Un unico interlocutore tecnico e amministrativo'
+      ]
+    }}
+    risks={{
+      title: 'Perché controllare l’immobile prima del compromesso',
+      subtitle: 'La maggior parte delle irregolarità edilizie emerge solo durante la perizia della banca o a ridosso dell’atto notarile, quando i margini di manovra sono ormai ridotti.',
+      items: [
+        {
+          title: 'Sospensione del mutuo e rinvio del rogito',
+          desc: 'Se il perito dell’istituto di credito rileva difformità tra stato reale, progetto comunale e catasto, l’erogazione viene bloccata fino a regolarizzazione avvenuta.'
+        },
+        {
+          title: 'Rinegoziazione al ribasso o penali',
+          desc: 'Il venditore garantisce per legge la regolarità urbanistica: scoprire un abuso tardi espone a richieste di sconto sul prezzo o alla restituzione del doppio della caparra.'
+        },
+        {
+          title: 'Attese impreviste negli uffici comunali',
+          desc: 'Aspettare la proposta d’acquisto per richiedere i vecchi progetti in archivio significa spesso dover rincorrere le scadenze notarili.'
+        }
+      ]
+    }}
+    comparison={{
+      title: 'La differenza tra vendere al buio e vendere con CONFORMA',
+      subtitle: 'Un confronto concreto sull’impatto della verifica preventiva nella gestione della compravendita.',
+      rows: [
+        {
+          aspect: 'Documentazione comunale',
+          without: 'Ci si affida solo alla planimetria catastale o a vecchie copie incomplete.',
+          withConforma: 'Accesso agli atti integrale su tutti i titoli depositati in Comune.'
+        },
+        {
+          aspect: 'Trattativa e proposta',
+          without: 'Inserimento di clausole sospensive lunghe che rallentano l’acquirente.',
+          withConforma: 'Immobile già verificato e pronto per una trattativa lineare e rapida.'
+        },
+        {
+          aspect: 'Eventuali difformità',
+          without: 'Scoperte dal perito della banca a pochi giorni dal rogito.',
+          withConforma: 'Individuate prima della messa in vendita con tempi e costi già definiti.'
+        },
+        {
+          aspect: 'Interlocutori',
+          without: 'Rimpalli tra agenzia, geometra, archivio comunale e studio notarile.',
+          withConforma: 'Un unico referente tecnico che consegna un fascicolo completo.'
+        }
+      ]
+    }}
+    scope={{
+      title: 'Cosa verifichiamo nel dettaglio',
+      subtitle: 'Analizziamo ogni livello documentale e geometrico per attestare lo stato legittimo dell’unità immobiliare.',
+      items: [
+        {
+          title: 'Titoli edilizi e stato legittimo',
+          desc: 'Ricerca e controllo di licenze edilizie, concessioni, permessi di costruire, CILA, SCIA, varianti e certificati di agibilità.'
+        },
+        {
+          title: 'Allineamento catastale',
+          desc: 'Verifica della corrispondenza grafica della planimetria, dei subalterni, della categoria e della rendita catastale.'
+        },
+        {
+          title: 'Rilievo dello stato di fatto',
+          desc: 'Sopralluogo tecnico per confrontare misure interne, tramezzi, prospetti e destinazioni d’uso con i progetti approvati.'
+        },
+        {
+          title: 'Tolleranze e relazione conclusiva',
+          desc: 'Valutazione delle tolleranze costruttive ed esecutive ai sensi di legge e rilascio di relazione tecnica chiara.'
+        }
+      ]
+    }}
+    process={{
+      title: 'Come lavoriamo passo dopo passo',
+      subtitle: 'Un metodo trasparente pensato per liberare proprietari e agenzie da ogni incombenza burocratica.',
+      steps: [
+        {
+          num: '01',
+          title: 'Analisi documenti iniziali',
+          desc: 'Esaminiamo atto di provenienza e visura catastale per impostare subito la ricerca.'
+        },
+        {
+          num: '02',
+          title: 'Accesso agli atti in Comune',
+          desc: 'Inoltriamo l’istanza telematica e ritiriamo tutti i precedenti edilizi dell’immobile.'
+        },
+        {
+          num: '03',
+          title: 'Sopralluogo e riscontro',
+          desc: 'Confrontiamo lo stato reale dei luoghi con elaborati comunali e schede catastali.'
+        },
+        {
+          num: '04',
+          title: 'Relazione tecnica finale',
+          desc: 'Consegniamo il report certificato con l’esito della conformità o il piano di regolarizzazione.'
+        }
+      ]
+    }}
+    form={{
+      title: 'Richiedi una valutazione',
+      subtitle: 'Compila i campi essenziali: ti ricontattiamo per analizzare la situazione del tuo immobile.',
+      placeholderDesc: 'Es. Appartamento in fase di vendita, controllo preliminare prima della proposta...',
+      submitText: 'Ricevi la valutazione del tuo immobile',
+      privacyNote: 'I dati sono trattati esclusivamente da CONFORMA e non vengono ceduti a terzi.'
+    }}
+    proof={{
+      title: 'Esperienza diretta su Verona e provincia',
+      subtitle: 'Affianchiamo proprietari privati, acquirenti e agenzie immobiliari nella gestione tecnica delle compravendite.',
+      testimonials: [
+        {
+          quote: 'Avevamo già un acquirente interessato ma mancavano i progetti originari del fabbricato. Hanno gestito l’accesso agli atti in Comune e consegnato la relazione prima della perizia bancaria.',
+          author: 'Marco R.',
+          context: 'Proprietario · Verona'
+        },
+        {
+          quote: 'Chiarezza operativa e tempi rispettati. Hanno individuato una piccola variazione interna prima del preliminare permettendoci di sistemarla senza bloccare la vendita.',
+          author: 'Laura S.',
+          context: 'Compravendita residenziale · Provincia di Verona'
+        }
+      ]
+    }}
+    faqs={[
+      {
+        q: 'Perché la planimetria catastale conforme non basta per andare dal notaio?',
+        a: 'Il Catasto ha funzione esclusivamente fiscale. La regolarità edilizia di un immobile è dimostrata solo dai progetti depositati in Comune: se esistono differenze tra progetto comunale, catasto e stato di fatto, l’atto può essere bloccato.'
+      },
+      {
+        q: 'Quanto tempo richiede la verifica completa?',
+        a: 'Il sopralluogo viene fissato entro 24-48 ore. La tempistica complessiva dipende dal rilascio dell’accesso agli atti del Comune di riferimento (mediamente 15-25 giorni lavorativi).'
+      },
+      {
+        q: 'Non ho i vecchi progetti edilizi: potete occuparvene voi?',
+        a: 'Sì. Con una delega firmata e i dati dell’atto di provenienza presentiamo noi la richiesta di accesso agli atti presso l’archivio comunale.'
+      },
+      {
+        q: 'Cosa succede se emerge una difformità edilizia?',
+        a: 'Nella relazione ti indichiamo esattamente se l’opera rientra nelle tolleranze costruttive oppure quale pratica in sanatoria serve per regolarizzarla, fornendoti preventivo e tempi chiari.'
+      }
+    ]}
+    finalCta={{
+      title: 'Vuoi verificare la conformità prima di vendere?',
+      subtitle: 'Richiedi ora un primo riscontro tecnico senza impegno.',
+      buttonText: 'Richiedi valutazione gratuita'
+    }}
+  />
+</LandingLayout>

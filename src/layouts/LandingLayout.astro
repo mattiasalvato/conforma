@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+import CookieBanner from '../components/CookieBanner.astro';
+import { Image } from 'astro:assets';
+import { ArrowRight, Phone, Mail } from 'lucide-astro';
+import logoImg from '../assets/logo.png';
+
+interface Props {
+  title: string;
+  description: string;
+  headerCtaText?: string;
+}
+
+const { title, description, headerCtaText = 'Richiedi una valutazione' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="it" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body style="margin: 0; background-color: #ffffff; color: #0f172a; font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased;">
+    
+    <!-- Header Standalone (Zero menu, zero link esterni) -->
+    <header style="position: sticky; top: 0; z-index: 40; background-color: rgba(10, 20, 32, 0.97); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box;">
+        <div style="display: flex; align-items: center; flex-shrink: 0;">
+          <Image
+            src={logoImg}
+            alt="CONFORMA - Real Estate Compliance"
+            style="height: 36px; width: auto; object-fit: contain; display: block; margin: 0;"
+            loading="eager"
+          />
+        </div>
+
+        <a
+          href="#modulo-contatto"
+          style="display: inline-flex; align-items: center; gap: 8px; background-color: #e5a93c; color: #0a1420; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 12px 20px; border-radius: 10px; text-decoration: none;"
+        >
+          <span>{headerCtaText}</span>
+          <ArrowRight style="width: 15px; height: 15px;" />
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <!-- Footer Autonomo Blindato con Stili Inline -->
+    <footer style="background-color: #0a1420; color: #94a3b8; border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 48px 0 36px 0; width: 100%; box-sizing: border-box;">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box;">
+        
+        <!-- Riga Superiore: Logo a Sinistra, Contatti a Destra -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 32px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 440px;">
+            <Image
+              src={logoImg}
+              alt="CONFORMA - Real Estate Compliance"
+              style="height: 32px; width: auto; object-fit: contain; display: block; margin: 0;"
+            />
+            <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #94a3b8; text-align: left;">
+              Due diligence urbanistica, conformità catastale e regolarizzazioni edilizie a Verona e provincia.
+            </p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px;">
+            <a
+              href="tel:+390451234567"
+              style="display: inline-flex; align-items: center; gap: 8px; color: #f8fafc; text-decoration: none; font-size: 14px; font-weight: 500;"
+            >
+              <Phone style="width: 16px; height: 16px; color: #e5a93c; flex-shrink: 0;" />
+              <span>+39 045 123 4567</span>
+            </a>
+
+            <a
+              href="mailto:info@conformagroup.it"
+              style="display: inline-flex; align-items: center; gap: 8px; color: #f8fafc; text-decoration: none; font-size: 14px; font-weight: 500;"
+            >
+              <Mail style="width: 16px; height: 16px; color: #e5a93c; flex-shrink: 0;" />
+              <span>info@conformagroup.it</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Riga Inferiore: Copyright a Sinistra, Link Legali a Destra -->
+        <div style="padding-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 12px; color: #64748b;">
+          <p style="margin: 0;">© {new Date().getFullYear()} CONFORMA — AN Works S.r.l. Tutti i diritti riservati.</p>
+          <div style="display: flex; align-items: center; gap: 20px;">
+            <a href="/privacy-policy" target="_blank" rel="noopener" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a>
+            <a href="/cookie-policy" target="_blank" rel="noopener" style="color: #94a3b8; text-decoration: none;">Cookie Policy</a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+    <CookieBanner />
+  </body>
+</html>
