@@ -22,8 +22,8 @@
     "esbuild": true
   },
   "devDependencies": {
-    "basic-ftp": "^6.2.1",
-    "dotenv": "^18.0.2",
+    "basic-ftp": "^6.2.6",
+    "dotenv": "^18.0.10",
     "ftp-deploy": "^2.4.7"
   }
 }
